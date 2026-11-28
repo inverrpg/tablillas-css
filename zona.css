@@ -308,6 +308,11 @@ bottom:46px;
 right:18px
 }
 
+.pazona .visor .hud.d::before{
+content:'\2622\FE0E  ';
+font-family:'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols',sans-serif
+}
+
 .pazona .rec:before{
 content:'';
 display:inline-block;
@@ -897,6 +902,11 @@ line-height:1;
 color:var(--top);
 opacity:.28;
 pointer-events:none
+}
+
+.pazona .expediente .bio::before{
+content:'\2623\FE0E';
+font-family:'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols',sans-serif
 }
 
 .pazona .expediente .nombre-exp{
