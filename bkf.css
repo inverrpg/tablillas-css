@@ -132,6 +132,15 @@ body.light-mode .bkf {
 .bkf-cab:hover .bkf-foto::after {
   opacity: .4;
 }
+body.light-mode .bkf .bkf-foto img {
+  filter: var(--bkf-img-filtro) brightness(1.1);
+}
+body.light-mode .bkf-foto::after {
+  opacity: .32;
+}
+body.light-mode .bkf-cab:hover .bkf-foto::after {
+  opacity: .22;
+}
 .bkf-datos {
   display: block;
   min-width: 0;
