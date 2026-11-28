@@ -502,6 +502,39 @@
 .bkk-pj:hover .bkk-ojos img {
   transform: scale(1.12);
 }
+.bkk .bkk-ojos img {
+  filter: var(--bkk-img-filtro) contrast(1.2) brightness(.96);
+}
+.bkk-ojos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .6;
+  background:
+    radial-gradient(rgba(0,0,0,.55) .6px, transparent 1.1px) 0 0/3px 3px,
+    linear-gradient(200deg, color-mix(in srgb, var(--bkk-top) 55%, transparent), transparent 55%),
+    url('https://inverrpg.github.io/tablillas-css/bkk-cemento.webp') 0 0/400px 400px;
+  mix-blend-mode: multiply;
+  transition: opacity .5s;
+}
+.bkk-pj:hover .bkk-ojos::after {
+  opacity: .4;
+}
+.bkk-libre .bkk-ojos::after {
+  display: none;
+}
+body.light-mode .bkk .bkk-ojos img,
+body.light-mode .bkk .bkk-ficha-foto img {
+  filter: var(--bkk-img-filtro) brightness(1.1);
+}
+body.light-mode .bkk-ojos::after,
+body.light-mode .bkk-ficha-foto::after {
+  opacity: .32;
+}
+body.light-mode .bkk-pj:hover .bkk-ojos::after {
+  opacity: .22;
+}
 .bkk-libre .bkk-ojos {
   background: repeating-linear-gradient(-45deg, transparent 0 8px, var(--bkk-linea) 8px 9px), var(--bkk-pieza);
 }
@@ -581,6 +614,22 @@
   height: 70px;
   border-radius: 50%;
   background: var(--bkk-top);
+}
+.bkk-ficha-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .6;
+  background:
+    radial-gradient(rgba(0,0,0,.55) .6px, transparent 1.1px) 0 0/3px 3px,
+    linear-gradient(200deg, color-mix(in srgb, var(--bkk-top) 55%, transparent), transparent 55%),
+    url('https://inverrpg.github.io/tablillas-css/bkk-cemento.webp') 0 0/400px 400px;
+  mix-blend-mode: multiply;
+  clip-path: polygon(0% 1.7px,12.5% 1.3px,25% 1.7px,37.5% 0.6px,50% 2.4px,62.5% 2.5px,75% 2.0px,87.5% 0.5px,calc(100% - 1.6px) 0%,calc(100% - 1.0px) 12.5%,calc(100% - 0.7px) 25%,calc(100% - 2.9px) 37.5%,calc(100% - 3.0px) 50%,calc(100% - 0.1px) 62.5%,calc(100% - 2.6px) 75%,calc(100% - 1.8px) 87.5%,100% calc(100% - 1.1px),87.5% calc(100% - 0.9px),75% calc(100% - 2.0px),62.5% calc(100% - 1.4px),50% calc(100% - 2.1px),37.5% calc(100% - 2.0px),25% calc(100% - 0.4px),12.5% calc(100% - 2.3px),2.9px 100%,2.9px 87.5%,1.8px 75%,0.1px 62.5%,0.0px 50%,0.4px 37.5%,2.8px 25%,0.9px 12.5%);
+}
+.bkk .bkk-ficha-foto img {
+  filter: var(--bkk-img-filtro) contrast(1.2) brightness(.96);
 }
 .bkk-ficha-foto img {
   position: relative;
