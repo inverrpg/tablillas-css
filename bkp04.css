@@ -43,7 +43,7 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  opacity: var(--bkp04-collage);
+  opacity: calc(var(--bkp04-collage) * .65);
   background: url('https://inverrpg.github.io/tablillas-css/bkk-cabecera.webp') 50% 60px/88% auto no-repeat;
   filter: grayscale(1) contrast(1.1);
 }
@@ -138,6 +138,15 @@
 }
 .bkp04-cab:hover .bkp04-marco::after {
   opacity: .4;
+}
+body.light-mode .bkp04 .bkp04-marco img {
+  filter: var(--bkp04-img-filtro) brightness(1.1);
+}
+body.light-mode .bkp04-marco::after {
+  opacity: .32;
+}
+body.light-mode .bkp04-cab:hover .bkp04-marco::after {
+  opacity: .22;
 }
 
 
