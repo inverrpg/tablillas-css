@@ -1,0 +1,533 @@
+/* TABLILLA MDL */
+
+
+/* FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Space+Mono&display=swap');
+@font-face {
+  font-family: 'Walker Stanley';
+  src: url('https://inverrpg.github.io/tablillas-css/WalkerStanley.otf') format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Basdela';
+  src: url('https://inverrpg.github.io/tablillas-css/Basdela.ttf') format('truetype');
+  font-display: swap;
+}
+
+
+/* CONTENEDOR */
+.mdl {
+  position: relative;
+  width: 800px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 40px 30px;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mdl-tinta);
+  background: var(--mdl-papel);
+}
+.mdl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--mdl-textura);
+  filter: var(--mdl-textura-filtro);
+  background: url('https://inverrpg.github.io/tablillas-css/mdl-fondo-arana.webp') 0 0/600px 600px;
+}
+.mdl.mdl-washi::before {
+  background-image: url('https://inverrpg.github.io/tablillas-css/mdl-fondo-washi.webp');
+}
+.mdl.mdl-tinta::before {
+  background-image: url('https://inverrpg.github.io/tablillas-css/mdl-fondo-tinta.webp');
+}
+.mdl * {
+  box-sizing: border-box;
+}
+.mdl > * {
+  position: relative;
+}
+.mdl > input {
+  display: none;
+}
+
+
+/* CABECERA */
+.mdl-cab {
+  height: 560px;
+  margin: 0 -40px;
+  overflow: hidden;
+}
+.mdl-cab > * {
+  position: absolute;
+}
+.mdl-gigante {
+  z-index: 0;
+  left: 40px;
+  top: 30px;
+  font-family: 'Basdela', serif;
+  font-size: 270px;
+  line-height: .8;
+  letter-spacing: -.01em;
+  color: var(--mdl-gigante);
+  pointer-events: none;
+}
+.mdl-gigante span {
+  color: var(--mdl-gigante-rojo);
+}
+.mdl-collage {
+  z-index: 2;
+  left: 112px;
+  top: 48px;
+  width: 410px;
+  height: 446px;
+  background: url('https://inverrpg.github.io/tablillas-css/mdl-cabecera.webp') 0 0/410px 446px no-repeat;
+  filter: drop-shadow(0 10px 22px var(--mdl-sombra));
+}
+.mdl-marco {
+  z-index: 1;
+  border: 1px solid var(--mdl-trazo);
+  background:
+    linear-gradient(var(--mdl-fuerte), var(--mdl-fuerte)) 0 0/4px 4px no-repeat,
+    linear-gradient(var(--mdl-fuerte), var(--mdl-fuerte)) 100% 0/4px 4px no-repeat,
+    linear-gradient(var(--mdl-fuerte), var(--mdl-fuerte)) 0 100%/4px 4px no-repeat,
+    linear-gradient(var(--mdl-fuerte), var(--mdl-fuerte)) 100% 100%/4px 4px no-repeat;
+  background-origin: border-box;
+}
+.mdl-marco.mdl-delante {
+  z-index: 3;
+}
+.mdl-recorte {
+  z-index: 3;
+  border: 1px solid var(--mdl-trazo-fuerte);
+  background: url('https://inverrpg.github.io/tablillas-css/mdl-cabecera.webp') no-repeat;
+  background-size: 900px auto;
+  box-shadow: 0 6px 16px var(--mdl-sombra);
+  transition: transform .5s;
+}
+.mdl-recorte::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--mdl-trazo);
+}
+.mdl-recorte:hover {
+  transform: scale(1.06);
+}
+.mdl-puntos {
+  z-index: 1;
+  width: 2px;
+  background: radial-gradient(circle, var(--mdl-punto) 0 1px, transparent 1.4px) 0 0/2px 8px repeat-y;
+}
+.mdl-bloque {
+  z-index: 4;
+  font-family: 'Space Mono', monospace;
+  font-size: 7.5px;
+  line-height: 1.75;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--mdl-suave);
+}
+.mdl-bloque::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 1px;
+  margin-top: 8px;
+  background: var(--mdl-suave);
+}
+.mdl-anyo {
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  line-height: 1.3;
+  letter-spacing: .1em;
+  color: var(--mdl-suave);
+}
+.mdl-anyo::before,
+.mdl-anyo::after {
+  content: '';
+  width: 1px;
+  height: 14px;
+  margin: 4px 0;
+  background: var(--mdl-suave);
+}
+.mdl-cruz {
+  z-index: 4;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--mdl-suave), var(--mdl-suave)) center/1px 100% no-repeat,
+    linear-gradient(var(--mdl-suave), var(--mdl-suave)) center/100% 1px no-repeat;
+}
+.mdl-titulo {
+  z-index: 5;
+  right: 46px;
+  bottom: 74px;
+  font-family: 'Walker Stanley', serif;
+  font-weight: 400;
+  font-size: 74px;
+  line-height: .86;
+  text-align: center;
+  font-variant-ligatures: none;
+  color: var(--mdl-fuerte);
+}
+.mdl-titulo span {
+  color: var(--mdl-rojo);
+}
+.mdl-sub {
+  z-index: 5;
+  right: 46px;
+  bottom: 40px;
+  width: 270px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-align: center;
+  color: var(--mdl-tinta);
+}
+.mdl-sub::after {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 1px;
+  margin: 10px auto 0;
+  background: var(--mdl-tinta);
+}
+
+
+/* PESTAÑAS */
+.mdl-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--mdl-linea);
+}
+.mdl-pestanas label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  font-family: 'Walker Stanley', serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  font-variant-ligatures: none;
+  color: transparent;
+  background:
+    linear-gradient(var(--mdl-rojo), var(--mdl-rojo)) 0 0/0% 100% no-repeat,
+    linear-gradient(var(--mdl-suave), var(--mdl-suave));
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size .6s cubic-bezier(.6,0,.2,1);
+}
+.mdl-pestanas label small {
+  position: absolute;
+  left: 1px;
+  top: -14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: .2em;
+  color: var(--mdl-suave);
+  transition: color .3s;
+}
+.mdl-pestanas label:hover {
+  background-size: 18% 100%, auto;
+}
+.mdl-i1:checked ~ .mdl-pestanas .mdl-l1,
+.mdl-i2:checked ~ .mdl-pestanas .mdl-l2,
+.mdl-i3:checked ~ .mdl-pestanas .mdl-l3,
+.mdl-i4:checked ~ .mdl-pestanas .mdl-l4,
+.mdl-i5:checked ~ .mdl-pestanas .mdl-l5,
+.mdl-i6:checked ~ .mdl-pestanas .mdl-l6,
+.mdl-i7:checked ~ .mdl-pestanas .mdl-l7,
+.mdl-i8:checked ~ .mdl-pestanas .mdl-l8,
+.mdl-i9:checked ~ .mdl-pestanas .mdl-l9,
+.mdl-i10:checked ~ .mdl-pestanas .mdl-l10 {
+  background-size: 100% 100%, auto;
+}
+.mdl-i1:checked ~ .mdl-pestanas .mdl-l1 small,
+.mdl-i2:checked ~ .mdl-pestanas .mdl-l2 small,
+.mdl-i3:checked ~ .mdl-pestanas .mdl-l3 small,
+.mdl-i4:checked ~ .mdl-pestanas .mdl-l4 small,
+.mdl-i5:checked ~ .mdl-pestanas .mdl-l5 small,
+.mdl-i6:checked ~ .mdl-pestanas .mdl-l6 small,
+.mdl-i7:checked ~ .mdl-pestanas .mdl-l7 small,
+.mdl-i8:checked ~ .mdl-pestanas .mdl-l8 small,
+.mdl-i9:checked ~ .mdl-pestanas .mdl-l9 small,
+.mdl-i10:checked ~ .mdl-pestanas .mdl-l10 small {
+  color: var(--mdl-rojo);
+}
+
+
+/* PANELES */
+.mdl-panel {
+  position: relative;
+  display: none;
+  padding-top: 44px;
+  animation: mdl-barrido .8s cubic-bezier(.7,0,.2,1);
+}
+.mdl-i1:checked ~ .mdl-paneles .mdl-p1,
+.mdl-i2:checked ~ .mdl-paneles .mdl-p2,
+.mdl-i3:checked ~ .mdl-paneles .mdl-p3,
+.mdl-i4:checked ~ .mdl-paneles .mdl-p4,
+.mdl-i5:checked ~ .mdl-paneles .mdl-p5,
+.mdl-i6:checked ~ .mdl-paneles .mdl-p6,
+.mdl-i7:checked ~ .mdl-paneles .mdl-p7,
+.mdl-i8:checked ~ .mdl-paneles .mdl-p8,
+.mdl-i9:checked ~ .mdl-paneles .mdl-p9,
+.mdl-i10:checked ~ .mdl-paneles .mdl-p10 {
+  display: block;
+}
+.mdl-panel::before {
+  content: '';
+  position: absolute;
+  z-index: 6;
+  top: 44px;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--mdl-rojo);
+  opacity: 0;
+  pointer-events: none;
+  animation: mdl-cuchilla .8s cubic-bezier(.7,0,.2,1);
+}
+@keyframes mdl-barrido {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mdl-cuchilla {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+
+/* SEPARADORES */
+.mdl-arco {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 30px;
+}
+.mdl-arco b {
+  font-family: 'Space Mono', monospace;
+  font-weight: 400 !important;
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--mdl-rojo) !important;
+}
+.mdl-arco b::after {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  margin: 0 0 3px 10px;
+  background: var(--mdl-rojo);
+}
+.mdl-arco span {
+  font-family: 'Walker Stanley', serif;
+  font-size: 24px;
+  line-height: 1;
+  font-variant-ligatures: none;
+  color: var(--mdl-fuerte);
+}
+.mdl-arco i {
+  flex: 1;
+  height: 1px;
+  background: var(--mdl-linea);
+}
+.mdl-arco small {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--mdl-suave);
+}
+
+
+/* SELLOS */
+.mdl-sellos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 22px;
+  margin-bottom: 44px;
+}
+.mdl-sello {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  padding: 5px;
+  background: radial-gradient(circle, transparent 2.6px, var(--mdl-sello) 3px) -5px -5px/10px 10px;
+  filter: drop-shadow(0 2px 4px var(--mdl-sombra));
+  transform: rotate(-2deg);
+  transition: transform .45s cubic-bezier(.3,1.4,.5,1), filter .45s;
+}
+.mdl-sello:nth-child(3n+2) {
+  transform: rotate(1.5deg);
+}
+.mdl-sello:nth-child(3n) {
+  transform: rotate(-.8deg);
+}
+.mdl-sello:hover {
+  z-index: 5;
+  transform: rotate(0) scale(1.6);
+  filter: drop-shadow(0 8px 12px var(--mdl-sombra));
+}
+.mdl-sello-in {
+  width: 90px;
+  height: 90px;
+  padding: 3px;
+  background: var(--mdl-sello);
+  border: 1px solid var(--mdl-marco-sello);
+}
+.mdl-sello img {
+  display: block;
+  width: 82px !important;
+  height: 82px !important;
+  max-width: none !important;
+  object-fit: cover;
+  filter: var(--mdl-img-filtro);
+  transition: filter .45s;
+}
+.mdl-sello:hover img {
+  filter: none;
+}
+.mdl-sello::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: -10px;
+  right: -13px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 13px, var(--mdl-rojo) 13.4px 14.6px, transparent 15px 16.4px, var(--mdl-rojo) 16.8px 18px, transparent 18.4px);
+  opacity: 0;
+  transform: scale(1.4) rotate(-20deg);
+  transition: opacity .3s, transform .35s cubic-bezier(.3,1.6,.5,1);
+}
+.mdl-sello::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: 1px;
+  right: 19px;
+  width: 42px;
+  height: 15px;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2.6px, var(--mdl-rojo) 2.6px 3.6px);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 60%);
+  mask: linear-gradient(90deg, transparent, #000 60%);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity .3s .05s, transform .35s .05s;
+}
+.mdl-sello:hover::before {
+  opacity: .9;
+  transform: scale(1) rotate(-20deg);
+}
+.mdl-sello:hover::after {
+  opacity: .8;
+  transform: translateX(0);
+}
+
+
+/* PIE */
+.mdl-pie {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mdl-linea);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--mdl-suave);
+}
+.mdl-pie span {
+  flex: 1;
+}
+.mdl a.mdl-firma {
+  display: flex !important;
+  align-items: center;
+  color: var(--mdl-rojo) !important;
+  background: none !important;
+  border: 0 !important;
+  text-decoration: none !important;
+}
+.mdl-firma i {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--mdl-rojo);
+  border-radius: 3px;
+  font-family: serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 19px;
+  text-align: center;
+  letter-spacing: 0;
+  transition: background .3s, color .3s;
+}
+.mdl-firma em {
+  max-width: 0;
+  overflow: hidden;
+  font-style: normal;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width .45s, opacity .35s, margin .45s;
+}
+.mdl a.mdl-firma:hover i {
+  background: var(--mdl-rojo);
+  color: var(--mdl-papel);
+}
+.mdl a.mdl-firma:hover em {
+  max-width: 90px;
+  margin-right: 10px;
+  opacity: 1;
+}
+
+
+/* BBCODE */
+.mdl b, .mdl strong {
+  font-weight: 600 !important;
+}
+.mdl i, .mdl em {
+  font-style: italic !important;
+}
+.mdl .mdl-arco i, .mdl .mdl-firma i, .mdl .mdl-firma em {
+  font-style: normal !important;
+}
+.mdl u, .mdl ins {
+  text-decoration: underline !important;
+}
+.mdl s, .mdl strike, .mdl del {
+  text-decoration: line-through !important;
+}
