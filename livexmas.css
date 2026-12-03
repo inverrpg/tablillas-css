@@ -4,9 +4,9 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,900&family=Saira+Condensed:wght@200;300;400;500;600;700&family=Noto+Sans:ital,wght@0,300;0,400;1,300;1,400&display=swap');
 
-.live-wrap *,
-.live-wrap *::before,
-.live-wrap *::after {
+.livexmas-wrap *,
+.livexmas-wrap *::before,
+.livexmas-wrap *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -15,7 +15,7 @@
 /* ═══════════════════════════════
    CONTENEDOR
    ═══════════════════════════════ */
-.live-wrap {
+.livexmas-wrap {
   width: 500px;
   margin: 24px auto;
   background: var(--bg-card);
@@ -28,7 +28,7 @@
 /* ═══════════════════════════════
    CABECERA
    ═══════════════════════════════ */
-.live-header {
+.livexmas-header {
   position: relative;
   width: 100%;
   height: 260px;
@@ -36,7 +36,7 @@
   background: var(--bg-nav);
 }
 
-.live-header-img {
+.livexmas-header-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -46,13 +46,13 @@
   transition: filter .5s, transform .5s;
 }
 
-.live-header:hover .live-header-img {
+.livexmas-header:hover .livexmas-header-img {
   filter: brightness(.85) saturate(1);
   transform: scale(1.03);
 }
 
 /* Borde inferior */
-.live-header::after {
+.livexmas-header::after {
   content: '';
   position: absolute;
   bottom: 0; left: 0; right: 0;
@@ -61,14 +61,14 @@
 }
 
 /* Texto cabecera */
-.live-header-text {
+.livexmas-header-text {
   position: absolute;
   bottom: 14px;
   left: 20px;
   z-index: 2;
 }
 
-.live-title {
+.livexmas-title {
   font-family: 'Playfair Display', serif;
   font-style: italic;
   font-weight: 900;
@@ -79,12 +79,12 @@
   text-shadow: 0 2px 4px rgba(0,0,0,1), 0 4px 24px rgba(0,0,0,1), 0 0 60px rgba(0,0,0,.9);
 }
 
-.live-title em {
+.livexmas-title em {
   color: var(--accent);
   font-style: italic;
 }
 
-.live-subtitle {
+.livexmas-subtitle {
   font-family: 'Saira Condensed', sans-serif;
   font-size: 9px;
   font-weight: 300;
@@ -98,12 +98,12 @@
 /* ═══════════════════════════════
    CUERPO
    ═══════════════════════════════ */
-.live-body {
+.livexmas-body {
   padding: 20px 22px 0;
 }
 
 /* Etiqueta de sección */
-.live-label {
+.livexmas-label {
   font-family: 'Saira Condensed', sans-serif;
   font-size: 9px;
   font-weight: 600;
@@ -117,8 +117,8 @@
   opacity: .8;
 }
 
-.live-label::before,
-.live-label::after {
+.livexmas-label::before,
+.livexmas-label::after {
   content: '';
   flex: 1;
   height: 1px;
@@ -128,7 +128,7 @@
 /* ═══════════════════════════════
    RESUMEN
    ═══════════════════════════════ */
-.live-summary {
+.livexmas-summary {
   font-family: 'Noto Sans', sans-serif;
   font-size: 12px;
   font-weight: 300;
@@ -138,30 +138,30 @@
   margin-bottom: 20px;
 }
 
-.live-summary b,
-.live-summary strong { font-weight: 600; color: var(--accent); }
-.live-summary i,
-.live-summary em    { font-style: italic; color: var(--text-dim); }
-.live-summary s,
-.live-summary del   { text-decoration: line-through; opacity: .5; }
-.live-summary u     { text-decoration: underline; text-underline-offset: 3px;
+.livexmas-summary b,
+.livexmas-summary strong { font-weight: 600; color: var(--accent); }
+.livexmas-summary i,
+.livexmas-summary em    { font-style: italic; color: var(--text-dim); }
+.livexmas-summary s,
+.livexmas-summary del   { text-decoration: line-through; opacity: .5; }
+.livexmas-summary u     { text-decoration: underline; text-underline-offset: 3px;
                       text-decoration-color: var(--accent); }
 
 /* ═══════════════════════════════
    CAPÍTULOS
    ═══════════════════════════════ */
-.live-chapters {
+.livexmas-chapters {
   margin-bottom: 20px;
 }
 
-.live-tabs {
+.livexmas-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
   justify-content: center;
 }
 
-.live-chapter-link {
+.livexmas-chapter-link {
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
@@ -178,7 +178,7 @@
   position: relative;
 }
 
-.live-chapter-link:hover::after {
+.livexmas-chapter-link:hover::after {
   content: 'cerrado';
   position: absolute;
   bottom: calc(100% + 4px);
@@ -195,17 +195,17 @@
   white-space: nowrap;
 }
 
-.live-chapter-link:hover {
+.livexmas-chapter-link:hover {
   color: var(--text-main) !important;
   border-color: var(--text-dim);
 }
 
-.live-chapter-link.open {
+.livexmas-chapter-link.open {
   border-color: var(--accent);
   color: var(--accent) !important;
 }
 
-.live-chapter-link.open:hover::after {
+.livexmas-chapter-link.open:hover::after {
   content: 'abierto';
   color: var(--accent);
   border-color: var(--accent);
@@ -214,18 +214,18 @@
 /* ═══════════════════════════════
    CARDS - PERSONAJES
    ═══════════════════════════════ */
-.live-cast {
+.livexmas-cast {
   margin-bottom: 0;
   padding: 0 22px 20px;
 }
 
-.live-cast-grid {
+.livexmas-cast-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
-.live-card {
+.livexmas-card {
   background: var(--bg-nav);
   border: 1px solid var(--bd);
   display: flex;
@@ -235,19 +235,19 @@
   position: relative;
 }
 
-.live-card:hover {
+.livexmas-card:hover {
   border-color: var(--accent);
 }
 
 /* Imagen */
-.live-card-img-wrap {
+.livexmas-card-img-wrap {
   position: relative;
   height: 160px;
   overflow: hidden;
   flex-shrink: 0;
 }
 
-.live-card-img {
+.livexmas-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -257,13 +257,13 @@
   transition: filter .35s, transform .4s;
 }
 
-.live-card:hover .live-card-img {
+.livexmas-card:hover .livexmas-card-img {
   filter: brightness(1) saturate(1);
   transform: scale(1.05);
 }
 
 /* Línea inferior */
-.live-card-img-wrap::after {
+.livexmas-card-img-wrap::after {
   content: '';
   position: absolute;
   bottom: 0; left: 0; right: 0;
@@ -274,19 +274,19 @@
   transition: transform .3s ease;
 }
 
-.live-card:hover .live-card-img-wrap::after {
+.livexmas-card:hover .livexmas-card-img-wrap::after {
   transform: scaleX(1);
 }
 
 /* Info debajo */
-.live-card-info {
+.livexmas-card-info {
   padding: 10px 12px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.live-card-name {
+.livexmas-card-name {
   font-family: 'Playfair Display', serif;
   font-style: italic;
   font-size: 15px;
@@ -297,11 +297,11 @@
   text-align: center;
 }
 
-.live-card:hover .live-card-name {
+.livexmas-card:hover .livexmas-card-name {
   color: var(--accent);
 }
 
-.live-card-role {
+.livexmas-card-role {
   font-family: 'Saira Condensed', sans-serif;
   font-size: 9px;
   font-weight: 400;
@@ -312,7 +312,7 @@
   text-align: center;
 }
 
-.live-card-desc {
+.livexmas-card-desc {
   font-family: 'Noto Sans', sans-serif;
   font-size: 10px;
   font-weight: 300;
@@ -327,7 +327,7 @@
 /* ═══════════════════════════════
    DATOS - CREDITOS - MORE
    ═══════════════════════════════ */
-.live-footer {
+.livexmas-footer {
   border-top: 1px solid var(--bd);
   background: var(--bg-nav);
   padding: 14px 22px 16px;
@@ -335,7 +335,7 @@
   box-sizing: border-box;
 }
 
-.live-footer-data {
+.livexmas-footer-data {
   display: flex;
   flex-wrap: wrap;
   gap: 5px 14px;
@@ -343,7 +343,7 @@
   justify-content: center;
 }
  
-.live-footer-item {
+.livexmas-footer-item {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -355,23 +355,23 @@
   color: var(--text-dim);
 }
  
-.live-footer-item i {
+.livexmas-footer-item i {
   color: var(--accent);
   font-size: 9px;
   opacity: .8;
 }
  
-.live-footer-item span {
+.livexmas-footer-item span {
   color: var(--text-main);
 }
  
-.live-footer-divider {
+.livexmas-footer-divider {
   height: 1px;
   background: var(--bd);
   margin: 8px 0;
 }
  
-.live-footer-credits {
+.livexmas-footer-credits {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -383,19 +383,19 @@
   color: var(--text-dim);
 }
  
-.live-footer-credits a {
+.livexmas-footer-credits a {
   color: var(--accent) !important;
   text-decoration: none !important;
 }
  
-.live-footer-credits a:hover {
+.livexmas-footer-credits a:hover {
   text-decoration: underline !important;
 }
 
 /* ═══════════════════════════════
    GLOBITOS DE NAVIDAD 
    ═══════════════════════════════ */
-.live-wrap::before {
+.livexmas-wrap::before {
   content: '';
   position: absolute;
   top: 0;
@@ -436,46 +436,42 @@
 /* ═══════════════════════════════
    COPITOS SALTARINES 
    ═══════════════════════════════ */
-.live-wrap {
+.livexmas-wrap {
   --lx-nieve: #ffffff;
 }
 
-body.light-mode .live-wrap {
-  --lx-nieve: #aab3ba;
+body.light-mode .livexmas-wrap {
+  --lx-nieve: #8f9aa3;
 }
 
-.live-body {
+.livexmas-summary {
+  margin-bottom: 32px;
+}
+
+.livexmas-footer {
   position: relative;
-  padding-top: 46px;
 }
 
-.live-body::before,
-.live-body::after,
-.live-summary::before,
-.live-summary::after {
+.livexmas-footer::before,
+.livexmas-footer::after,
+.livexmas-footer-divider::before,
+.livexmas-footer-divider::after {
   content: '\2744\FE0E';
   position: absolute;
-  top: 36px;
+  bottom: calc(100% + 1px);
   z-index: 2;
   font-family: 'Noto Sans', sans-serif;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1;
   color: var(--lx-nieve);
   pointer-events: none;
   transform-origin: 50% 100%;
-  animation: lx-bote 1.6s infinite;
 }
 
-.live-body::before    { left: 30px;  color: var(--accent); }
-.live-body::after     { left: 140px; }
-.live-summary::before { left: 270px; color: var(--accent); }
-.live-summary::after  { left: 380px; }
-
-/* además del bote, cada copito va de un lado a otro a su ritmo */
-.live-body::before    { animation: lx-bote 1.6s infinite,          lx-paseo 5s   ease-in-out infinite alternate; }
-.live-body::after     { animation: lx-bote 1.6s -.8s infinite,     lx-paseo 6.4s -2s ease-in-out infinite alternate; }
-.live-summary::before { animation: lx-bote 1.6s -.4s infinite,     lx-paseo 5.6s -4s ease-in-out infinite alternate; }
-.live-summary::after  { animation: lx-bote 1.6s -1.2s infinite,    lx-paseo 7s   -1s ease-in-out infinite alternate; }
+.livexmas-footer::before         { left: 30px;  color: var(--accent); animation: lx-bote 1.6s infinite,       lx-paseo 5s   ease-in-out infinite alternate; }
+.livexmas-footer::after          { left: 140px;                       animation: lx-bote 1.6s -.8s infinite,  lx-paseo 6.4s -2s ease-in-out infinite alternate; }
+.livexmas-footer-divider::before { left: 270px; color: var(--accent); animation: lx-bote 1.6s -.4s infinite,  lx-paseo 5.6s -4s ease-in-out infinite alternate; }
+.livexmas-footer-divider::after  { left: 380px;                       animation: lx-bote 1.6s -1.2s infinite, lx-paseo 7s   -1s ease-in-out infinite alternate; }
 
 @keyframes lx-paseo {
   from { translate: 0 0; }
@@ -485,13 +481,13 @@ body.light-mode .live-wrap {
 /* golpe contra el suelo → salto → caída */
 @keyframes lx-bote {
   0%   { transform: translateY(0) scale(1.35, .65) rotate(0deg);  animation-timing-function: ease-out; }
-  10%  { transform: translateY(-3px) scale(.95, 1.08) rotate(0deg); animation-timing-function: ease-out; }
-  50%  { transform: translateY(-28px) scale(1, 1) rotate(20deg);  animation-timing-function: ease-in; }
+  10%  { transform: translateY(-2px) scale(.95, 1.08) rotate(0deg); animation-timing-function: ease-out; }
+  50%  { transform: translateY(-15px) scale(1, 1) rotate(20deg);  animation-timing-function: ease-in; }
   92%  { transform: translateY(-1px) scale(1, 1) rotate(2deg);    animation-timing-function: linear; }
   100% { transform: translateY(0) scale(1.35, .65) rotate(0deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .live-body::before, .live-body::after,
-  .live-summary::before, .live-summary::after { animation: none; }
+  .livexmas-footer::before, .livexmas-footer::after,
+  .livexmas-footer-divider::before, .livexmas-footer-divider::after { animation: none; }
 }
