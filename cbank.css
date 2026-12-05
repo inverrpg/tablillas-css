@@ -10,6 +10,34 @@
   font-display: swap;
 }
 
+/* COLORES */
+body.dark-mode .cbank, .cbank {
+  --cbank-linea: rgba(255,255,255,.14);
+  --cbank-fondo: #141414;
+  --cbank-acento: #dcae6a;
+  --cbank-titulo: #f4f2ee;
+  --cbank-halo: rgba(220,174,106,.45);
+  --cbank-brasa: #ffc27a;
+  --cbank-brasa-halo: rgba(255,140,60,.35);
+  --cbank-foto: grayscale(1) contrast(1.1) brightness(.75);
+  --cbank-foto-hover: grayscale(1) contrast(1.1) brightness(.45) blur(1px);
+  --cbank-foto-franja: grayscale(1) contrast(1.15) brightness(1.1);
+  --cbank-foto-franja-hover: grayscale(1) contrast(1.15) brightness(1);
+}
+body.light-mode .cbank {
+  --cbank-linea: rgba(0,0,0,.180);
+  --cbank-fondo: #242424;
+  --cbank-acento: #e0b475;
+  --cbank-titulo: #f6f4f0;
+  --cbank-halo: rgba(150,105,45,.60);
+  --cbank-brasa: #ffc27a;
+  --cbank-brasa-halo: rgba(255,140,60,.35);
+  --cbank-foto: grayscale(1) contrast(1.05) brightness(1.35);
+  --cbank-foto-hover: grayscale(1) contrast(1.1) brightness(.45) blur(1px);
+  --cbank-sombra: .35;
+  --cbank-foto-franja: grayscale(1) contrast(1.15) brightness(1.1);
+  --cbank-foto-franja-hover: grayscale(1) contrast(1.15) brightness(1);
+}
 
 /* MARCO */
 .cbank, .cbank *, .cbank *::before, .cbank *::after {
