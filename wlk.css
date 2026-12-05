@@ -1,0 +1,322 @@
+/* FIRMA WLK */
+
+
+/* FUENTES */
+@import url('https://cdn.jsdelivr.net/npm/@rolodromo/gameicons-webfont@1.4.0/css/rpgen-gameicons.css');
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;1,400&display=swap');
+@font-face {
+  font-family: 'Walker Stanley';
+  src: url('https://inverrpg.github.io/tablillas-css/WalkerStanley.otf') format('opentype');
+  font-display: swap;
+}
+
+
+/* MARCO */
+.wlk, .wlk *, .wlk *::before, .wlk *::after {
+  box-sizing: border-box;
+}
+.wlk {
+  position: relative;
+  width: 352px;
+  margin: 10px auto;
+  padding: 11px;
+  background: transparent;
+  font-family: 'Jost', sans-serif;
+  line-height: 1;
+}
+.wlk::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--wlk-linea);
+  pointer-events: none;
+  transition: border-color 1s;
+}
+.wlk-img {
+  position: relative;
+  width: 330px;
+  height: 186px;
+  overflow: hidden;
+  background: var(--wlk-fondo);
+}
+.wlk-img > img {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: 215px !important;
+  height: 186px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  object-fit: cover;
+  filter: var(--wlk-foto);
+  transition: transform 3s cubic-bezier(.25, .6, .2, 1), filter 2s;
+}
+
+
+/* LAS DOS IMÁGENES, FRENTE A FRENTE */
+.wlk-a {
+  left: 0;
+  object-position: 50% 20%;
+  -webkit-mask: linear-gradient(90deg, #000 58%, transparent 100%);
+  mask: linear-gradient(90deg, #000 58%, transparent 100%);
+}
+.wlk-b {
+  right: 0;
+  object-position: 0 30%;
+  mix-blend-mode: lighten;
+  -webkit-mask: linear-gradient(270deg, #000 58%, transparent 100%);
+  mask: linear-gradient(270deg, #000 58%, transparent 100%);
+}
+
+
+/* COSTURA DE LUZ */
+.wlk-costura {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 70px;
+  margin-left: -35px;
+  background: radial-gradient(ellipse at center, var(--wlk-brillo) 0, transparent 70%);
+  mix-blend-mode: soft-light;
+  animation: wlk-latido 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes wlk-latido {
+  0%, 100% { opacity: .35; transform: scaleX(.80); }
+  50% { opacity: .90; transform: scaleX(1.25); }
+}
+
+
+/* GRANO */
+.wlk-grano {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .35;
+  pointer-events: none;
+}
+
+
+/* VIÑETA */
+.wlk-vineta {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 85% at 50% 50%, transparent 40%, rgba(0,0,0,.55) 100%), linear-gradient(transparent 55%, rgba(0,0,0,.50));
+  pointer-events: none;
+}
+
+
+/* CORAZÓN ROTO */
+.wlk-corazon {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  opacity: .75;
+  filter: blur(1px);
+  transition: opacity 1.6s, filter 1.6s;
+  pointer-events: none;
+}
+.wlk-pieza {
+  position: absolute;
+  inset: 0;
+  transition: transform 2.2s cubic-bezier(.3, .8, .25, 1);
+}
+.wlk-pieza .gi {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 34px !important;
+  font-style: normal !important;
+  line-height: 34px !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  color: var(--wlk-titulo) !important;
+  transform: translate(-.176em, .087em);
+}
+.wlk-pieza.wlk-entero {
+  opacity: 0;
+  transition: opacity 1s;
+}
+.wlk-pieza:nth-child(1) {
+  clip-path: polygon(0 0, 50% 0, 50% 30%, 42% 48%, 0 55%);
+  transform: translate(-5px, -3px) rotate(-14deg);
+}
+.wlk-pieza:nth-child(2) {
+  clip-path: polygon(50% 0, 100% 0, 100% 45%, 58% 40%, 50% 30%);
+  transform: translate(5px, -4px) rotate(12deg);
+}
+.wlk-pieza:nth-child(3) {
+  clip-path: polygon(0 55%, 42% 48%, 52% 68%, 45% 100%, 0 100%);
+  transform: translate(-6px, 4px) rotate(9deg);
+}
+.wlk-pieza:nth-child(4) {
+  clip-path: polygon(58% 40%, 100% 45%, 100% 100%, 45% 100%, 52% 68%, 42% 48%, 50% 30%);
+  transform: translate(5px, 5px) rotate(-7deg);
+}
+@keyframes wlk-pulso {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.12); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.07); }
+}
+
+
+/* NOMBRE PARTIDO EN DOS */
+.wlk-nombre {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin-top: -18px;
+  font-family: 'Walker Stanley', sans-serif;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 50px;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  filter: drop-shadow(0 0 5px var(--wlk-halo)) drop-shadow(0 2px 3px rgba(0,0,0,.50));
+  pointer-events: none;
+}
+.wlk-nombre::before, .wlk-nombre::after {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  color: var(--wlk-titulo);
+  transition: transform 2.4s cubic-bezier(.25, .7, .2, 1), color 1.5s;
+}
+.wlk-nombre::before {
+  clip-path: inset(0 0 50% 0);
+  transform: translateX(-7px);
+}
+.wlk-nombre::after {
+  clip-path: inset(50% 0 0 0);
+  transform: translateX(7px);
+}
+.wlk-corte {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190px;
+  height: 1px;
+  margin: 7px 0 0 -95px;
+  background: linear-gradient(90deg, transparent, var(--wlk-acento), transparent);
+  transition: transform 2.4s cubic-bezier(.25, .7, .2, 1), opacity 2s;
+  pointer-events: none;
+}
+
+
+/* BANDA + CRÉDITOS */
+.wlk-banda {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 200px;
+  height: 15px;
+  margin-left: -100px;
+  display: flex;
+  align-items: center;
+  background: var(--wlk-banda);
+}
+.wlk-lado {
+  flex: 1;
+  height: 15px;
+  overflow: hidden;
+}
+.wlk-lado span {
+  display: block;
+  font-size: 7px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: .3em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--wlk-banda-texto);
+  transition: transform .6s cubic-bezier(.7, 0, .2, 1) .3s;
+}
+.wlk a.wlk-anillos {
+  position: relative;
+  flex: none;
+  display: block !important;
+  width: 20px !important;
+  height: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  text-decoration: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.wlk-anillos::before, .wlk-anillos::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border: 1px solid var(--wlk-banda-texto);
+  border-radius: 50%;
+  transition: transform 1.8s cubic-bezier(.25, .7, .2, 1);
+}
+.wlk-anillos::before { transform: translateX(-3px); }
+.wlk-anillos::after { transform: translateX(3px); }
+
+
+/* HOVER */
+.wlk:hover::before {
+  border-color: var(--wlk-acento);
+}
+.wlk:hover .wlk-a {
+  transform: translateX(6px) scale(1.04);
+  filter: var(--wlk-foto-hover);
+}
+.wlk:hover .wlk-b {
+  transform: translateX(-6px) scale(1.04);
+  filter: var(--wlk-foto-hover);
+}
+.wlk:hover .wlk-nombre::before, .wlk:hover .wlk-nombre::after {
+  transform: translateX(0);
+}
+.wlk:hover .wlk-corte {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.wlk:hover .wlk-lado span {
+  transform: translateY(-15px);
+}
+.wlk:hover .wlk-anillos::before, .wlk:hover .wlk-anillos::after {
+  transform: translateX(0);
+}
+.wlk:hover .wlk-corazon {
+  opacity: 1;
+  filter: blur(0) drop-shadow(0 0 6px var(--wlk-halo));
+  animation: wlk-pulso 1.6s ease-in-out 2.6s infinite;
+}
+.wlk:hover .wlk-pieza {
+  transform: none;
+}
+.wlk:hover .wlk-pieza.wlk-entero {
+  opacity: 1;
+  transition-delay: 2s;
+}
+.wlk:hover .wlk-pieza:nth-child(2) { transition-delay: .15s; }
+.wlk:hover .wlk-pieza:nth-child(3) { transition-delay: .30s; }
+.wlk:hover .wlk-pieza:nth-child(4) { transition-delay: .45s; }
+@media (prefers-reduced-motion: reduce) {
+  .wlk *, .wlk *::before, .wlk *::after { animation: none !important; transition: none !important; }
+}
