@@ -61,32 +61,13 @@
 
 
 /* DESTELLOS */
-.mvr-destellos {
+.mvr-destellos, .mvr-marco {
   position: absolute;
+  pointer-events: none;
+}
+.mvr-destellos {
   z-index: 2;
   width: 16px;
-}
-.mvr-destellos svg {
-  display: block;
-  width: 16px;
-  height: 100%;
-  overflow: visible;
-}
-.mvr-destellos line {
-  stroke: var(--mvr-linea);
-  stroke-width: 1;
-}
-.mvr-destellos path {
-  fill: var(--mvr-tinta);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mvr-titilar 3.4s ease-in-out infinite;
-}
-.mvr-destellos path:nth-of-type(2) {
-  animation-delay: -1.1s;
-}
-.mvr-destellos path:nth-of-type(3) {
-  animation-delay: -2.2s;
 }
 .mvr-d1 {
   left: 44px;
@@ -97,6 +78,63 @@
   right: 44px;
   top: 250px;
   height: 190px;
+}
+.mvr-destellos::before {
+  content: '';
+  position: absolute;
+  left: 7.5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--mvr-linea);
+}
+.mvr-destellos i, .mvr-marco i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  background: var(--mvr-tinta);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0Z'/%3E%3C/svg%3E") center/100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0Z'/%3E%3C/svg%3E") center/100% no-repeat;
+  animation: mvr-titilar 3.4s ease-in-out infinite;
+}
+.mvr-d1 i:nth-child(1) {
+  --x: 8px;
+  --y: 30px;
+  --r: 7px;
+  animation-delay: 0s;
+}
+.mvr-d1 i:nth-child(2) {
+  --x: 8px;
+  --y: 78px;
+  --r: 5px;
+  animation-delay: -1.1s;
+}
+.mvr-d1 i:nth-child(3) {
+  --x: 8px;
+  --y: 124px;
+  --r: 6px;
+  animation-delay: -2.2s;
+}
+.mvr-d2 i:nth-child(1) {
+  --x: 8px;
+  --y: 60px;
+  --r: 6px;
+  animation-delay: 0s;
+}
+.mvr-d2 i:nth-child(2) {
+  --x: 8px;
+  --y: 106px;
+  --r: 5px;
+  animation-delay: -1.1s;
+}
+.mvr-d2 i:nth-child(3) {
+  --x: 8px;
+  --y: 150px;
+  --r: 7px;
+  animation-delay: -2.2s;
 }
 
 
@@ -298,31 +336,63 @@
 
 /* MARCO */
 .mvr-marco {
-  position: absolute;
   z-index: 4;
   left: 296px;
   top: 102px;
   width: 350px;
   height: 200px;
-  overflow: visible;
-  pointer-events: none;
+  border: 1px solid var(--mvr-marco);
 }
-.mvr-marco rect {
-  fill: none;
-  stroke: var(--mvr-marco);
-  stroke-width: 1;
+.mvr-marco i {
+  background: var(--mvr-marco);
 }
-.mvr-marco path {
-  fill: var(--mvr-marco);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mvr-titilar 3.4s ease-in-out infinite;
+.mvr-marco i:nth-child(1) {
+  --x: 0px;
+  --y: 0px;
+  --r: 7px;
+  animation-delay: 0s;
 }
-.mvr-marco path:nth-of-type(2n) {
+.mvr-marco i:nth-child(2) {
+  --x: 350px;
+  --y: 0px;
+  --r: 5px;
   animation-delay: -1.2s;
 }
-.mvr-marco path:nth-of-type(3n) {
+.mvr-marco i:nth-child(3) {
+  --x: 350px;
+  --y: 200px;
+  --r: 7px;
   animation-delay: -2.3s;
+}
+.mvr-marco i:nth-child(4) {
+  --x: 0px;
+  --y: 200px;
+  --r: 5px;
+  animation-delay: -0.6s;
+}
+.mvr-marco i:nth-child(5) {
+  --x: 175px;
+  --y: 0px;
+  --r: 4px;
+  animation-delay: -1.8s;
+}
+.mvr-marco i:nth-child(6) {
+  --x: 175px;
+  --y: 200px;
+  --r: 4px;
+  animation-delay: -2.9s;
+}
+.mvr-marco i:nth-child(7) {
+  --x: 0px;
+  --y: 100px;
+  --r: 4px;
+  animation-delay: -1.5s;
+}
+.mvr-marco i:nth-child(8) {
+  --x: 350px;
+  --y: 100px;
+  --r: 4px;
+  animation-delay: -0.3s;
 }
 
 
@@ -449,3 +519,4 @@
 @keyframes mvr-girar{to{transform:rotate(360deg)}}
 @keyframes mvr-cinta{to{transform:translateX(-50%)}}
 @keyframes mvr-progreso{from{width:0}to{width:100%}}
+
