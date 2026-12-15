@@ -1,0 +1,582 @@
+/*  GWR · FICHA DE PERSONAJE */
+
+/* === FUENTES === */
+@import url('https://cdn.jsdelivr.net/npm/@rolodromo/gameicons-webfont@1.4.0/css/rpgen-gameicons.css');
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap');
+
+@font-face {
+  font-family: 'Walker Stanley';
+  src: url('https://inverrpg.github.io/tablillas-css/WalkerStanley.otf') format('opentype');
+}
+
+
+/* CONTENEDOR */
+.gwr {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 38px 34px 36px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 30px;
+  background: var(--gwr-fondo);
+  color: var(--gwr-tinta);
+  font-family: 'Jost', sans-serif;
+}
+
+.gwr * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.gwr > :not(.gwr-k) {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* BORDE  */
+.gwr::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, var(--gwr-borde) 14%, var(--gwr-borde) 86%, transparent) 0 0 / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--gwr-borde) 14%, var(--gwr-borde) calc(50% - 16px), transparent calc(50% - 16px) calc(50% + 16px), var(--gwr-borde) calc(50% + 16px) 86%, transparent) 0 100% / 100% 1px no-repeat,
+    linear-gradient(transparent, var(--gwr-borde) 18%, var(--gwr-borde) 82%, transparent) 0 0 / 1px 100% no-repeat,
+    linear-gradient(transparent, var(--gwr-borde) 18%, var(--gwr-borde) 82%, transparent) 100% 0 / 1px 100% no-repeat;
+}
+
+
+/* FICHA */
+.gwr-ficha {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  text-align: center;
+}
+
+/* Frase */
+.gwr-frase {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 0 6px 16px;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--gwr-suave);
+}
+
+.gwr-frase::before {
+  content: '“';
+  display: block;
+  margin: 10px 0 6px;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-style: normal;
+  line-height: .6;
+  color: var(--gwr-acento);
+}
+
+.gwr-frase::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 60px;
+  height: 5px;
+  margin-left: -30px;
+  background:
+    linear-gradient(var(--gwr-linea), var(--gwr-linea)) 0 50% / 24px 1px no-repeat,
+    linear-gradient(var(--gwr-linea), var(--gwr-linea)) 100% 50% / 24px 1px no-repeat,
+    radial-gradient(circle, var(--gwr-acento) 2px, transparent 2.5px) 50% 50% / 6px 5px no-repeat;
+}
+
+/* Nombre */
+.gwr-nombre {
+  margin: 0;
+  font-family: 'Walker Stanley', serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: .02em;
+  color: var(--gwr-tinta);
+}
+
+.gwr-alias {
+  margin: 10px 0 14px;
+  padding-left: .5em;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  color: var(--gwr-acento-texto);
+}
+
+/* Datos */
+.gwr-datos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 14px;
+}
+
+.gwr-datos span {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--gwr-suave);
+  border-bottom: 1px dotted transparent;
+  cursor: help;
+  transition: .2s;
+}
+
+.gwr-datos span:hover {
+  color: var(--gwr-acento-texto);
+  border-color: var(--gwr-acento-texto);
+}
+
+
+/*  IMAGEN  */
+.gwr-img {
+  position: relative;
+  display: block;
+  width: 124px;
+  height: 124px;
+  margin: 22px 0 30px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.gwr-img::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(transparent, var(--gwr-acento) 25%, transparent 50%, var(--gwr-acento) 75%, transparent);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  transition: transform .8s;
+}
+
+.gwr-img::after {
+  content: '\f58b';
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  transform: translateX(-50%);
+  font-family: 'rpgen-gameicons';
+  font-size: 15px;
+  line-height: 1;
+  color: var(--gwr-acento);
+  transition: opacity .3s;
+}
+
+.gwr-img:hover::before {
+  transform: rotate(90deg);
+}
+
+.gwr-img:hover::after {
+  opacity: 0;
+}
+
+.gwr-img:focus-visible {
+  outline: 2px solid var(--gwr-acento);
+  outline-offset: 12px;
+}
+
+.gwr-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(.8) contrast(1.06) brightness(.96);
+  transition: filter .5s;
+}
+
+.gwr-img:hover img {
+  filter: grayscale(.15) contrast(1.05);
+}
+
+.gwr-squad {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gwr-squad b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  padding-top: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  background: rgba(18, 22, 22, .72);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  transform: translateY(100%);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+.gwr-squad b::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--gwr-acento);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+.gwr-img:hover .gwr-squad b,
+.gwr-img:focus-visible .gwr-squad b {
+  transform: none;
+}
+
+
+/* HISTORIA */
+.gwr-historia {
+  position: relative;
+}
+
+.gwr-historia-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera */
+.gwr-cab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gwr-linea);
+}
+
+.gwr-icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gwr-acento);
+  border-radius: 50%;
+  background: var(--gwr-tenue);
+  color: var(--gwr-acento);
+}
+
+.gwr-icono i {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.gwr-icono i::before {
+  margin: 0 !important;
+  width: auto !important;
+}
+
+.gwr-titulo {
+  margin: 0;
+  font-family: 'Walker Stanley', serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--gwr-tinta);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gwr-titulo small {
+  display: block;
+  margin-top: 5px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gwr-acento);
+}
+
+/* Texto */
+.gwr-texto {
+  flex: 1;
+  min-height: 0;
+  padding-right: 10px;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.gwr-texto p {
+  margin: 0 0 1.1em;
+}
+
+.gwr-texto > :last-child {
+  margin-bottom: 0;
+}
+
+/* Scroll */
+.gwr-texto::-webkit-scrollbar {
+  width: 2px;
+}
+
+.gwr-texto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gwr-texto::-webkit-scrollbar-thumb {
+  background: var(--gwr-scroll);
+  border-radius: 2px;
+}
+
+@supports (-moz-appearance: none) {
+  .gwr-texto {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gwr-scroll) transparent;
+  }
+}
+
+/* Negrita */
+.gwr-texto b,
+.gwr-texto strong {
+  font-weight: 700;
+  color: var(--gwr-acento-texto);
+}
+
+/* Cursiva */
+.gwr-texto i,
+.gwr-texto em {
+  font-style: italic;
+}
+
+/* Subrayado */
+.gwr-texto u {
+  text-decoration: underline;
+  text-decoration-color: var(--gwr-acento);
+  text-underline-offset: 3px;
+}
+
+/* Tachado */
+.gwr-texto s,
+.gwr-texto del,
+.gwr-texto strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--gwr-acento-texto);
+  opacity: .75;
+}
+
+
+/* QUOTE */
+.gwr-texto blockquote {
+  position: relative;
+  margin: 1.4em 6% 1.6em;
+  padding: 16px 10px 14px;
+  border-top: 1px solid var(--gwr-linea);
+  border-bottom: 1px solid var(--gwr-linea);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--gwr-tinta);
+}
+
+.gwr-texto blockquote::before {
+  content: '❝';
+  position: absolute;
+  top: -.75em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 10px;
+  background: var(--gwr-fondo);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: normal;
+  line-height: 1;
+  color: var(--gwr-acento);
+}
+
+.gwr-texto blockquote p {
+  margin: 0 0 .5em;
+}
+
+.gwr-texto blockquote p:last-child {
+  margin: 0;
+}
+
+.gwr-texto blockquote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gwr-acento);
+}
+
+
+/* HIDE */
+.gwr-texto details {
+  margin: 0 0 1.1em;
+  padding: 0 12px;
+  border: 1px dashed var(--gwr-linea);
+}
+
+.gwr-texto details[open] {
+  padding-bottom: 10px;
+}
+
+.gwr-texto summary {
+  padding: 8px 0;
+  list-style: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gwr-acento);
+  cursor: pointer;
+}
+
+.gwr-texto summary::-webkit-details-marker {
+  display: none;
+}
+
+.gwr-texto summary::before {
+  content: '+ ';
+}
+
+.gwr-texto details[open] summary::before {
+  content: '− ';
+}
+
+
+/* LISTAS */
+.gwr-texto ol,
+.gwr-texto ul {
+  margin: 0 0 1.1em;
+  padding-left: 1.6em;
+  text-align: left;
+}
+
+.gwr-texto li {
+  margin: .2em 0;
+  padding-left: .2em;
+}
+
+.gwr-texto li ol,
+.gwr-texto li ul {
+  margin: .2em 0;
+}
+
+.gwr-texto ol li::marker {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gwr-acento);
+}
+
+.gwr-texto ul {
+  list-style: none;
+}
+
+.gwr-texto ul > li {
+  position: relative;
+}
+
+.gwr-texto ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1em;
+  top: .62em;
+  width: 5px;
+  height: 5px;
+  background: var(--gwr-acento);
+  transform: rotate(45deg);
+}
+
+
+/* CRÉDITOS */
+.gwr a.gwr-k {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  z-index: 2;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  color: var(--gwr-acento) !important;
+  text-decoration: none;
+  line-height: 1;
+  opacity: .65;
+  transform: translateX(-50%);
+  transition: opacity .4s, transform .4s;
+}
+
+.gwr a.gwr-k::before {
+  content: '\ec29';
+  display: block;
+  font-family: 'rpgen-gameicons';
+  font-size: 15px;
+}
+
+.gwr a.gwr-k:hover {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.25);
+}
+
+
+/* M */
+@media (max-width: 560px) {
+  .gwr {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 30px 22px;
+  }
+
+  .gwr-ficha {
+    order: 0;
+    padding-top: 0;
+  }
+
+  .gwr-frase,
+  .gwr-datos {
+    max-width: 260px;
+  }
+
+  .gwr-historia-in {
+    position: static;
+  }
+
+  .gwr-texto {
+    max-height: 320px;
+  }
+}
