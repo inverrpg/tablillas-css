@@ -1,6 +1,5 @@
 /*  GWR · FICHA DE PERSONAJE */
 
-/* === FUENTES === */
 @import url('https://cdn.jsdelivr.net/npm/@rolodromo/gameicons-webfont@1.4.0/css/rpgen-gameicons.css');
 @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap');
 
@@ -392,7 +391,7 @@
 
 
 /* QUOTE */
-.gwr-texto blockquote {
+.gwr-texto bq {
   position: relative;
   margin: 1.4em 6% 1.6em;
   padding: 16px 10px 14px;
@@ -406,7 +405,7 @@
   color: var(--gwr-tinta);
 }
 
-.gwr-texto blockquote::before {
+.gwr-texto bq::before {
   content: '❝';
   position: absolute;
   top: -.75em;
@@ -421,15 +420,15 @@
   color: var(--gwr-acento);
 }
 
-.gwr-texto blockquote p {
+.gwr-texto bq p {
   margin: 0 0 .5em;
 }
 
-.gwr-texto blockquote p:last-child {
+.gwr-texto bq p:last-child {
   margin: 0;
 }
 
-.gwr-texto blockquote cite {
+.gwr-texto bq cite {
   display: block;
   margin-top: 8px;
   font-family: 'Space Mono', monospace;
