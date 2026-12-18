@@ -258,7 +258,8 @@
   hyphens: auto;
   color: var(--kge-texto);
 }
-.kge-sinopsis p {
+.kge-sinopsis .kge-col {
+  display: block;
   margin: 0;
 }
 .kge-sinopsis b,
@@ -293,7 +294,8 @@
   letter-spacing: 6px;
   color: var(--kge-acento);
 }
-.kge-frase p {
+.kge-frase .kge-frase-txt {
+  display: block;
   max-width: 600px;
   margin: 10px auto 0;
   font-family: 'Anton', sans-serif;
@@ -302,7 +304,7 @@
   text-transform: uppercase;
   color: var(--kge-fuerte);
 }
-.kge-frase p em {
+.kge-frase-txt em {
   font-style: normal !important;
   color: var(--kge-acento);
 }
@@ -590,5 +592,4 @@
   .kge-sello { display: none; }
   .kge-sec, .kge-sinopsis, .kge-pjs, .kge-caps, .kge-pie { margin-left: 20px; margin-right: 20px; }
   .kge-sinopsis, .kge-pjs, .kge-caps { grid-template-columns: 1fr; }
-  .kge-frase div { left: 20px; right: 20px; }
 }
