@@ -1,0 +1,299 @@
+/* TABLILLA DE ROL KRIGH — FOTO A LA DERECHA */
+
+
+/* FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@300;400;500&display=swap');
+
+
+/* CONTENEDOR */
+.krigh {
+  position: relative;
+  width: 650px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--krigh-fondo);
+  color: var(--krigh-texto);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+}
+.krigh * {
+  box-sizing: border-box;
+}
+.krigh::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: var(--krigh-grano);
+  mix-blend-mode: overlay;
+}
+.krigh img {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+
+/* CABECERA */
+.krigh-cab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  column-gap: 40px;
+  align-items: center;
+  padding: 42px 44px 46px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--krigh-linea);
+}
+.krigh-foto {
+  position: relative;
+  z-index: 2;
+  width: 200px;
+  height: 200px;
+  padding: 7px;
+  background: var(--krigh-tarjeta);
+  border: 1px solid var(--krigh-linea-fuerte);
+  order: 2;
+}
+.krigh-foto::before {
+  content: '';
+  position: absolute;
+  inset: 10px 10px -10px -10px;
+  z-index: -1;
+  border: 1px solid var(--krigh-top);
+  transition: inset .9s cubic-bezier(.2, .7, .2, 1);
+}
+.krigh-foto::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  background: var(--krigh-velo-foto);
+}
+.krigh-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 30%);
+  filter: grayscale(.85) contrast(1.05) brightness(var(--krigh-img-brillo));
+  transition: filter .8s;
+}
+.krigh-cab:hover .krigh-foto img {
+  filter: grayscale(.4) contrast(1.05) brightness(var(--krigh-img-brillo));
+}
+.krigh-cab:hover .krigh-foto::before {
+  inset: 15px 15px -15px -15px;
+}
+.krigh-num {
+  position: absolute;
+  left: 30px;
+  bottom: -28px;
+  z-index: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: 120px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--krigh-linea-fuerte);
+  pointer-events: none;
+}
+.krigh-cab-txt {
+  position: relative;
+  z-index: 3;
+  text-align: right;
+}
+.krigh-cap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--krigh-tenue);
+  justify-content: flex-end;
+}
+.krigh-cap b {
+  font-weight: 500 !important;
+  color: var(--krigh-top);
+}
+.krigh-cap::before,
+.krigh-cap::after {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--krigh-top);
+}
+.krigh-cap::before {
+  display: none;
+}
+.krigh-titulo {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Anton', sans-serif;
+  font-size: 50px;
+  font-weight: 400 !important;
+  line-height: .98;
+  text-transform: uppercase;
+  color: var(--krigh-fuerte);
+}
+.krigh-titulo em {
+  font-style: normal !important;
+  color: var(--krigh-top);
+}
+.krigh-sub {
+  display: block;
+  margin-top: 12px;
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: var(--krigh-texto);
+}
+
+
+/* TEXTO */
+.krigh-texto {
+  display: block;
+  margin: 38px 44px 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  color: var(--krigh-texto);
+}
+.krigh-texto b,
+.krigh-texto strong {
+  font-weight: 500 !important;
+  color: var(--krigh-fuerte) !important;
+}
+.krigh-texto i,
+.krigh-texto em {
+  font-style: italic !important;
+  color: var(--krigh-top) !important;
+}
+.krigh-texto u {
+  text-decoration: underline !important;
+  text-decoration-color: var(--krigh-top) !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 4px;
+  color: var(--krigh-fuerte);
+}
+.krigh-texto s,
+.krigh-texto strike,
+.krigh-texto del {
+  text-decoration: line-through !important;
+  text-decoration-color: var(--krigh-top) !important;
+  opacity: .6;
+}
+.krigh-texto a {
+  color: var(--krigh-top) !important;
+  text-decoration: none !important;
+  border-bottom: 1px dotted var(--krigh-top);
+}
+
+
+/* DATOS */
+.krigh-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 24px;
+  margin: 36px 44px 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--krigh-top);
+}
+.krigh-dato {
+  text-align: center;
+}
+.krigh-dato b {
+  display: block;
+  font-size: 7.5px;
+  font-weight: 500 !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--krigh-tenue);
+}
+.krigh-dato span {
+  display: block;
+  margin-top: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--krigh-linea);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--krigh-fuerte);
+}
+
+
+/* CRÉDITOS */
+.krigh-pie {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 40px 44px 0;
+  font-size: 7.5px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--krigh-tenue);
+}
+.krigh-pie::before,
+.krigh-pie::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--krigh-linea);
+}
+.krigh a.krigh-firma {
+  display: inline-flex;
+  align-items: center;
+  color: var(--krigh-tenue) !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  background: none !important;
+}
+.krigh-firma i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--krigh-top);
+  border-radius: 50%;
+  transition: background .8s;
+}
+.krigh-firma span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width .9s ease, margin .7s ease;
+}
+.krigh a.krigh-firma:hover {
+  color: var(--krigh-top) !important;
+}
+.krigh-firma:hover i {
+  background: var(--krigh-top);
+}
+.krigh-firma:hover span {
+  max-width: 80px;
+  margin-left: 8px;
+}
+
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .krigh-cab { grid-template-columns: 1fr; row-gap: 34px; padding: 34px 24px 40px; }
+  .krigh-foto { order: 0; margin: 0 auto; }
+  .krigh-cab-txt { text-align: left; }
+  .krigh-cap { justify-content: flex-start; }
+  .krigh-cap::before { display: block; }
+  .krigh-cap::after { display: none; }
+  .krigh-titulo { font-size: 42px; }
+  .krigh-texto, .krigh-datos, .krigh-pie { margin-left: 24px; margin-right: 24px; }
+  .krigh-datos { grid-template-columns: 1fr; row-gap: 14px; }
+}
